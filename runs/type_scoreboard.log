@@ -1,0 +1,112 @@
+/home/neo/coding/wnn_connectome_starterpack/src/baseline_torch.py:32: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  model.load_state_dict({k: torch.from_numpy(np.ascontiguousarray(v)) for k, v in sd.items()})
+stats: 0/1873
+stats: 300/1873
+stats: 600/1873
+stats: 900/1873
+stats: 1200/1873
+stats: 1500/1873
+stats: 1800/1873
+type mix (step 0.125, 0.241, 0.469, 0.657): validation [0.212, 0.185, 0.23, 0.372], train [0.123, 0.119, 0.329, 0.43]
+
+model | kind | wp_mask | wp_all | wp_mask per type (fine -> coarse step) | wp_mask at the training mix
+s3_aux_crop                  plain     0.68005 0.51016 | 0.7945 0.7647 0.7224 0.4230 | 0.63432
+gru128_hawkes                hawkes    0.67996 0.51036 | 0.7919 0.7635 0.7250 0.4260 | 0.63488
+gru128_aux1.0                plain     0.67994 0.50940 | 0.7941 0.7644 0.7222 0.4232 | 0.63426
+s3_aux_splice                plain     0.67937 0.50842 | 0.7939 0.7637 0.7204 0.4224 | 0.63354
+gru128_quiet1.0              plain     0.67909 0.50951 | 0.7921 0.7611 0.7229 0.4245 | 0.63391
+s4_aux_noise                 plain     0.67902 0.50905 | 0.7928 0.7628 0.7219 0.4229 | 0.63340
+gru128_mix1.0                plain     0.67901 0.50770 | 0.7914 0.7618 0.7224 0.4251 | 0.63387
+s4_aux_vol                   plain     0.67884 0.50773 | 0.7920 0.7641 0.7204 0.4228 | 0.63318
+gru128_mix0.1                plain     0.67875 0.50844 | 0.7928 0.7619 0.7236 0.4226 | 0.63323
+gru128_aux0.3                plain     0.67866 0.50830 | 0.7917 0.7624 0.7210 0.4229 | 0.63318
+s4_quiet_noise               plain     0.67865 0.50831 | 0.7912 0.7609 0.7221 0.4245 | 0.63351
+gru128_e6_ema_snap           plain     0.67854 0.50656 | 0.7909 0.7608 0.7198 0.4249 | 0.63337
+s3_quiet_crop                plain     0.67851 0.50814 | 0.7899 0.7608 0.7229 0.4249 | 0.63361
+s3_mix_crop                  plain     0.67840 0.50832 | 0.7921 0.7609 0.7226 0.4231 | 0.63297
+soup_e3_3                    plain     0.67824 0.50652 | 0.7907 0.7606 0.7205 0.4240 | 0.63302
+s4_aux_drop                  plain     0.67813 0.50843 | 0.7934 0.7612 0.7189 0.4201 | 0.63216
+soup_e3_2                    plain     0.67801 0.50639 | 0.7905 0.7604 0.7207 0.4235 | 0.63277
+soup_e3_s2                   plain     0.67799 0.50623 | 0.7904 0.7604 0.7206 0.4234 | 0.63278
+soup_e3_s1                   plain     0.67798 0.50633 | 0.7905 0.7602 0.7205 0.4237 | 0.63278
+gru96_wavg                   2x96      0.67783 0.50664 | 0.7896 0.7603 0.7217 0.4233 | 0.63272
+soup_e1_s2                   plain     0.67783 0.50704 | 0.7906 0.7604 0.7211 0.4223 | 0.63251
+gru128_drop_e6               plain     0.67770 0.50594 | 0.7908 0.7596 0.7204 0.4229 | 0.63234
+soup_e1_s1                   plain     0.67762 0.50627 | 0.7898 0.7604 0.7213 0.4223 | 0.63241
+gru128_e6_ema_snap_seed1     plain     0.67757 0.50721 | 0.7913 0.7625 0.7188 0.4202 | 0.63177
+gru512x3_e6_ema_snap         3x512     0.67753 0.50510 | 0.7891 0.7604 0.7221 0.4224 | 0.63241
+s4_mix_noise                 plain     0.67747 0.50619 | 0.7906 0.7603 0.7215 0.4213 | 0.63203
+gru128_e6_ema                plain     0.67743 0.50645 | 0.7908 0.7615 0.7185 0.4207 | 0.63178
+soup_e1_3                    plain     0.67734 0.50623 | 0.7897 0.7604 0.7208 0.4214 | 0.63199
+gru256_mse                   2x256     0.67734 0.50706 | 0.7901 0.7608 0.7203 0.4219 | 0.63192
+gru128_evfeat                evfeat    0.67733 0.50776 | 0.7882 0.7630 0.7229 0.4219 | 0.63210
+gru128_aux1.0_boot1          plain     0.67728 0.50503 | 0.7908 0.7596 0.7186 0.4216 | 0.63172
+gru128_norm1000              norm      0.67712 0.50427 | 0.7890 0.7611 0.7226 0.4213 | 0.63173
+gru128_twoclock              twoclock  0.67628 0.50732 | 0.7872 0.7609 0.7214 0.4199 | 0.63097
+gru128_diff                  diff      0.67605 0.50258 | 0.7879 0.7587 0.7159 0.4223 | 0.63064
+gru128_mse                   plain     0.67582 0.50422 | 0.7873 0.7603 0.7189 0.4196 | 0.63045
+gru128_norm5000              norm      0.67559 0.50334 | 0.7878 0.7619 0.7234 0.4161 | 0.62991
+gru128_c2000_b64             plain     0.67471 0.50342 | 0.7853 0.7594 0.7190 0.4181 | 0.62943
+gru128_mix1.0_boot2          plain     0.67367 0.49905 | 0.7885 0.7575 0.7143 0.4140 | 0.62752
+gru128_quiet1.0_boot3        plain     0.67251 0.49577 | 0.7870 0.7544 0.7110 0.4137 | 0.62648
+gru128_corr                  plain     0.66241 0.49127 | 0.7723 0.7497 0.7041 0.4009 | 0.61618
+baseline_organizers          baseline  0.61705 0.44016 | 0.6922 0.6803 0.6720 0.4129 | 0.58058
+
+best single model per type: step 0.125: s3_aux_crop 0.7945, gru128_aux1.0 0.7941, s3_aux_splice 0.7939; step 0.241: s3_aux_crop 0.7647, gru128_aux1.0 0.7644, s4_aux_vol 0.7641; step 0.469: gru128_hawkes 0.7250, gru128_mix0.1 0.7236, gru128_norm5000 0.7234; step 0.657: gru128_hawkes 0.4260, gru128_mix1.0 0.4251, s3_quiet_crop 0.4249
+
+reference aux + mix + quiet: wp_mask 0.68214, wp_all 0.51368, at the training mix 0.63686
+
+budget same, one set for all types (4991 candidate sets)
+    step 0.125: mix1.0 + s3_aux_crop + s4_quiet_noise   (same for every type)
+    chosen on all sequences: wp_mask 0.68230 (+0.00016, optimistic)
+    chosen on one half, scored on the other: wp_mask 0.68124 (-0.00089), wp_all -0.00071, at the training mix -0.00120; bootstrap 90% interval -0.00150 .. -0.00030, positive in 1%; both halves chose the same set for 0/1 types
+
+budget same, one set per type (4991 candidate sets)
+    step 0.125: quiet1.0 + s3_aux_crop + s4_aux_drop
+    step 0.241: e6_ema_snap_seed1 + s3_aux_crop + s4_aux_vol
+    step 0.469: mix0.1 + s3_aux_crop + s4_quiet_noise
+    step 0.657: aux1.0 + e6_ema_snap + s4_quiet_noise
+    chosen on all sequences: wp_mask 0.68279 (+0.00065, optimistic)
+    chosen on one half, scored on the other: wp_mask 0.68158 (-0.00055), wp_all +0.00008, at the training mix -0.00083; bootstrap 90% interval -0.00116 .. +0.00005, positive in 6%; both halves chose the same set for 0/4 types
+
+budget plus, one set for all types (36953 candidate sets)
+    step 0.125: s3_aux_crop + s4_quiet_noise + hawkes   (same for every type)
+    chosen on all sequences: wp_mask 0.68280 (+0.00066, optimistic)
+    chosen on one half, scored on the other: wp_mask 0.68196 (-0.00018), wp_all +0.00028, at the training mix -0.00042; bootstrap 90% interval -0.00070 .. +0.00034, positive in 30%; both halves chose the same set for 0/1 types
+
+budget plus, one set per type (36953 candidate sets)
+    step 0.125: mix0.1 + quiet1.0 + s3_aux_crop + s3_aux_splice
+    step 0.241: s3_aux_crop + s4_aux_vol + hawkes
+    step 0.469: s3_aux_crop + s4_quiet_noise + hawkes
+    step 0.657: s3_aux_crop + s4_quiet_noise + hawkes
+    chosen on all sequences: wp_mask 0.68312 (+0.00098, optimistic)
+    chosen on one half, scored on the other: wp_mask 0.68190 (-0.00023), wp_all +0.00102, at the training mix -0.00045; bootstrap 90% interval -0.00078 .. +0.00032, positive in 22%; both halves chose the same set for 0/4 types
+
+budget any, one set for all types (82992 candidate sets)
+    step 0.125: hawkes + norm1000 + s3_aux_crop + s4_quiet_noise   (same for every type)
+    chosen on all sequences: wp_mask 0.68349 (+0.00135, optimistic)
+    chosen on one half, scored on the other: wp_mask 0.68294 (+0.00081), wp_all +0.00216, at the training mix +0.00081; bootstrap 90% interval +0.00016 .. +0.00142, positive in 98%; both halves chose the same set for 0/1 types
+
+budget any, one set per type (82992 candidate sets)
+    step 0.125: mix0.1 + norm1000 + s3_aux_crop + s3_aux_splice
+    step 0.241: hawkes + norm5000 + s3_aux_crop + s4_aux_vol
+    step 0.469: hawkes + norm5000 + s3_aux_crop + s4_quiet_noise
+    step 0.657: aux1.0_boot1 + hawkes + norm1000 + s4_quiet_noise
+    chosen on all sequences: wp_mask 0.68380 (+0.00166, optimistic)
+    chosen on one half, scored on the other: wp_mask 0.68239 (+0.00026), wp_all +0.00206, at the training mix +0.00021; bootstrap 90% interval -0.00064 .. +0.00108, positive in 69%; both halves chose the same set for 0/4 types
+
+test scores of train-only submissions against validation re-weighted to a type mix:
+    model | test | validation mix | training mix | best-fitting mix
+    baseline_organizers    0.59353 | 0.61705 | 0.58058 | 0.59351
+    gru128_e6_ema          0.64965 | 0.67743 | 0.63178 | 0.64945
+    gru128_e6_ema_snap     0.65155 | 0.67854 | 0.63337 | 0.65078
+    gru128_aux1.0          0.65138 | 0.67994 | 0.63426 | 0.65180
+    gru128_hawkes          0.65084 | 0.67996 | 0.63488 | 0.65202
+    rms error: validation mix 0.02727, training mix 0.01653, best fit 0.00066 at mix [0.2, 0.225, 0.05, 0.525]
+    mixes within 0.001 rms of the best fit: 72; range per type 0.00-0.35, 0.00-0.55, 0.00-0.53, 0.30-0.62
+
+pooled gain when one type alone improves by 0.01 (aux + mix + quiet), by type mix:
+    validation mix               [0.212, 0.185, 0.23, 0.372] pooled 0.6821: +0.0030 +0.0015 +0.0008 +0.0026
+    training mix                 [0.123, 0.119, 0.329, 0.43] pooled 0.6369: +0.0020 +0.0011 +0.0013 +0.0035
+    best fit to the test scores  [0.2, 0.225, 0.05, 0.525] pooled 0.6541: +0.0025 +0.0016 +0.0002 +0.0034
+    all mixes within 0.001 rms of the best fit: +0.0000..+0.0039 +0.0000..+0.0047 +0.0000..+0.0024 +0.0030..+0.0035

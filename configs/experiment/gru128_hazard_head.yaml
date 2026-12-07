@@ -1,0 +1,11 @@
+# @package _global_
+# gru128_hazard with the hazard head inside the model: its 8 hazard probabilities also feed the output head
+# (src/models/hazard_gru.py). hazard_stop_grad: true keeps the target loss out of the hazard head. Exports as a
+# slightly different graph, which export_fused cannot fuse with plain GRU members.
+defaults:
+  - gru128_hazard
+  - override /model: hazard_gru
+name: gru128_hazard_head
+model:
+  hawkes: true
+  hazard_stop_grad: true

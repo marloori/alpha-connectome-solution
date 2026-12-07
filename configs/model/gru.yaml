@@ -1,0 +1,10 @@
+# GRU on the raw features, optionally with event features and an event-clocked second GRU (src/models/gru.py).
+_target_: models.gru.GRUNet
+hidden: 128
+layers: 2
+dropout: 0.0
+hawkes: false      # Hawkes-style order-book event rates and rows since the last event (40 inputs)
+both_event: false  # + the two-sided i0 price event, the targets' clock, as an 11th event group (needs hawkes)
+event_ema: []      # + i0 price deviations from averages on that clock, time scales in events, e.g. [4, 32, 256]
+slow_hidden: 0     # two-clock model: width of a GRU that updates only on two-sided events (needs both_event)
+slow_layers: 1

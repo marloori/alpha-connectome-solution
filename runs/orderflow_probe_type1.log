@@ -1,0 +1,13 @@
+type 1 (step 0.241): 347 sequences, 103,992 rows, 840 features; i0 volume changes erased by float16: 8.9%
+
+within-type WP, every sequence scored out of fold:
+   GRU ensemble as is                       0.7807
+   A: GRU prediction                        0.7796
+   B16: + order flow from float16 inputs    0.7831
+   B32: + order flow from float32 inputs    0.7829
+   C32: float32 order flow alone            0.7621
+   B32 - A    +0.0032 +- 0.0010 (bootstrap over sequences; positive in 100%)
+   B16 - A    +0.0034 +- 0.0010 (bootstrap over sequences; positive in 100%)
+   B32 - B16  -0.0003 +- 0.0004 (bootstrap over sequences; positive in 26%)
+   where B32 finds its signal (share of split gain): GRU prediction 0.668; i0 price 0.098, i0 trades 0.022, i0 volume 0.188, i1 trades 0.024 | net change 0.048, number of changes 0.044, ups minus downs 0.156, value 0.085
+done in 3.4 min

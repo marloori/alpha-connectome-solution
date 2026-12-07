@@ -1,0 +1,7 @@
+# @package _global_
+# gru128_e6_ema_snap + auxiliary head on upcoming order-book changes (training only; commit f21ee28, test 0.65138).
+defaults:
+  - gru128_e6_ema_snap
+name: gru128_aux
+module:
+  aux_weight: 1.0

@@ -1,0 +1,6 @@
+# @package _global_
+# GRU 2x128 on the raw features: 6 epochs, EMA 0.999, snapshots every half epoch (82 groups/epoch); average the
+# last 4 EMA snapshots. Test 0.65155 (commit d927984); 0.65257 fitted on train + valid (gru128_e6_ema_snap_trainval).
+name: gru128_e6_ema_snap
+epochs: 6
+snapshot_every: 41

@@ -1,0 +1,8 @@
+# @package _global_
+# gru128_hawkes + the targets' event clock: two-sided event group and event-clock price averages.
+defaults:
+  - gru128_hawkes
+name: gru128_evfeat
+model:
+  both_event: true
+  event_ema: [4, 32, 256]

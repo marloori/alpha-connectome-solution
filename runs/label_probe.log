@@ -1,0 +1,27 @@
+(1) targets are whole multiples of a per-sequence step: largest deviation 0.0003 steps; 4 distinct steps: [0.1254, 0.2413, 0.4685, 0.6569] with [398, 347, 431, 697] sequences
+(2) step counts of t0 on scored rows, and the most common (t0, t1) pairs:
+    step 0.1254: t0 -9:0.03 -7:0.05 -6:0.04 -5:0.07 -4:0.04 -3:0.09 -2:0.06 -1:0.12 +0:0.05 +1:0.04 +2:0.04 +3:0.03 +4:0.03 +5:0.03 +6:0.02 +7:0.02 | pairs (-1,-1):0.04 (-1,-2):0.03 (-2,-1):0.03 (+0,-1):0.02 (+1,-3):0.02 (-1,+0):0.02
+    step 0.2413: t0 -7:0.02 -5:0.08 -4:0.06 -3:0.23 -2:0.04 -1:0.16 +0:0.09 +1:0.07 +2:0.05 +3:0.04 +4:0.03 +5:0.02 | pairs (-1,+0):0.08 (-3,+1):0.07 (-1,-1):0.07 (+0,-1):0.07 (+1,-3):0.05 (-3,+2):0.03
+    step 0.4685: t0 -4:0.02 -3:0.25 -2:0.02 -1:0.32 +0:0.17 +1:0.10 +2:0.05 +3:0.02 | pairs (-1,+0):0.28 (+0,-1):0.15 (-3,+1):0.13 (+1,-3):0.09 (-3,+2):0.06 (+2,-3):0.04
+    step 0.6569: t0 -3:0.14 -1:0.33 +0:0.37 +1:0.09 +2:0.04 | pairs (+0,-1):0.37 (-1,+0):0.32 (+1,-3):0.09 (-3,+1):0.08 (+2,-3):0.04 (-3,+2):0.03
+(3) pooled wp_mask 0.68212, wp_all 0.51360
+    step 0.1254: 398 sequences, 28.1% of scored rows, 28.2% of metric weight, wp_mask 0.7957, wp_all 0.5830; pooled gain if this type alone improves by 0.01 / 0.02 / 0.04: +0.0030 / +0.0059 / +0.0119
+    step 0.2413: 347 sequences, 15.2% of scored rows, 15.8% of metric weight, wp_mask 0.7664, wp_all 0.5055; pooled gain if this type alone improves by 0.01 / 0.02 / 0.04: +0.0015 / +0.0030 / +0.0060
+    step 0.4685: 431 sequences, 8.1% of scored rows, 8.3% of metric weight, wp_mask 0.7260, wp_all 0.3664; pooled gain if this type alone improves by 0.01 / 0.02 / 0.04: +0.0008 / +0.0015 / +0.0030
+    step 0.6569: 697 sequences, 48.6% of scored rows, 47.7% of metric weight, wp_mask 0.4279, wp_all 0.2646; pooled gain if this type alone improves by 0.01 / 0.02 / 0.04: +0.0026 / +0.0053 / +0.0106
+(4) t0 + t1 (in steps) from the 44 i0 book columns of the current row, linear fit on even sequences, checked on odd ones:
+    step 0.1254: rows with neither target at -3 steps or below 16.6%; on those, t0 + t1 = read-out exactly on 98.8%; on all rows 29.9%; on stopped rows the sum is lower on 35.0%
+    step 0.2413: rows with neither target at -3 steps or below 28.3%; on those, t0 + t1 = read-out exactly on 99.6%; on all rows 40.1%; on stopped rows the sum is lower on 38.3%
+    step 0.4685: rows with neither target at -3 steps or below 48.2%; on those, t0 + t1 = read-out exactly on 99.9%; on all rows 60.3%; on stopped rows the sum is lower on 48.6%
+    step 0.6569: rows with neither target at -3 steps or below 70.8%; on those, t0 + t1 = read-out exactly on 100.0%; on all rows 77.4%; on stopped rows the sum is lower on 61.5%
+(5) type from the 99 warm-up rows (softmax regression on column means, spreads and change rates, 5-fold): accuracy 0.9979
+(6) float32 parquet against the float16 cache:
+    step 0.1254 seq 0 (cache = rounded parquet: True): all cell changes lost 5.3%; i0 volume changes lost 3.4%, under 2 float16 steps 8.6% (median 166.4 steps); distinct values per column float32 -> float16: i0 volume 15312 -> 4668, i0 price 729 -> 483
+    step 0.1254 seq 4 (cache = rounded parquet: True): all cell changes lost 4.6%; i0 volume changes lost 7.8%, under 2 float16 steps 18.5% (median 89.0 steps); distinct values per column float32 -> float16: i0 volume 15344 -> 4748, i0 price 797 -> 538
+    step 0.2413 seq 2 (cache = rounded parquet: True): all cell changes lost 6.9%; i0 volume changes lost 13.9%, under 2 float16 steps 20.5% (median 26.5 steps); distinct values per column float32 -> float16: i0 volume 15762 -> 3293, i0 price 85 -> 73
+    step 0.2413 seq 6 (cache = rounded parquet: True): all cell changes lost 5.8%; i0 volume changes lost 7.4%, under 2 float16 steps 15.5% (median 30.9 steps); distinct values per column float32 -> float16: i0 volume 15213 -> 3578, i0 price 169 -> 131
+    step 0.4685 seq 1 (cache = rounded parquet: True): all cell changes lost 7.9%; i0 volume changes lost 9.2%, under 2 float16 steps 18.5% (median 41.3 steps); distinct values per column float32 -> float16: i0 volume 14485 -> 4988, i0 price 19 -> 17
+    step 0.4685 seq 7 (cache = rounded parquet: True): all cell changes lost 6.0%; i0 volume changes lost 5.1%, under 2 float16 steps 12.7% (median 47.0 steps); distinct values per column float32 -> float16: i0 volume 12420 -> 5203, i0 price 44 -> 37
+    step 0.6569 seq 3 (cache = rounded parquet: True): all cell changes lost 9.5%; i0 volume changes lost 20.0%, under 2 float16 steps 31.7% (median 11.0 steps); distinct values per column float32 -> float16: i0 volume 7884 -> 2166, i0 price 8 -> 7
+    step 0.6569 seq 5 (cache = rounded parquet: True): all cell changes lost 6.7%; i0 volume changes lost 9.8%, under 2 float16 steps 22.2% (median 19.5 steps); distinct values per column float32 -> float16: i0 volume 10636 -> 3090, i0 price 10 -> 9
+(7) per-sequence slope of target on prediction, first half against second half of the scored rows: correlation 0.049 / 0.052; second half rescaled by the first-half slope: 0.68055 against 0.68212

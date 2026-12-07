@@ -1,0 +1,20 @@
+# python evaluate.py 'checkpoints=[<ckpt>, ...]' [n_seq=300] [raw=true]  (from src/)
+defaults:
+  - data: parquet
+  - _self_
+  - override hydra/job_logging: stdout
+
+checkpoints: ???  # several are scored as their mean ensemble
+raw: false        # Lightning checkpoints: the trained weights instead of their EMA
+n_seq: 0          # validation sequences (0 = all 1,873); a subset is drawn with data.eval_seed
+precision: 32-true
+accelerator: auto  # cuda > mps > cpu; on Apple silicon, cpu runs these GRUs faster than mps
+
+data:
+  n_eval: ${n_seq}
+  dtype: float32  # exactly what the scorer feeds
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .

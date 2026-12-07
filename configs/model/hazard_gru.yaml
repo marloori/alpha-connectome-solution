@@ -1,0 +1,12 @@
+# GRUNet whose prediction head also reads its own predicted hazards of the next target change (src/models/hazard_gru.py;
+# preset gru128_hazard_head). Same arguments as gru.yaml, plus hazard_stop_grad.
+_target_: models.hazard_gru.HazardGRUNet
+hidden: 128
+layers: 2
+dropout: 0.0
+hawkes: false
+both_event: false
+event_ema: []
+slow_hidden: 0
+slow_layers: 1
+hazard_stop_grad: true  # true: the target loss does not reach the hazard head (survival loss only)

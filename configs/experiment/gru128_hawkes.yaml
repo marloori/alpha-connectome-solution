@@ -1,0 +1,7 @@
+# @package _global_
+# gru128_e6_ema_snap + Hawkes-style event features (commit cd725fc, test 0.65084).
+defaults:
+  - gru128_e6_ema_snap
+name: gru128_hawkes
+model:
+  hawkes: true

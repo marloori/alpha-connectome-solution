@@ -1,0 +1,49 @@
+{
+ "states": [
+  [
+   "h_0",
+   [
+    3,
+    1,
+    128
+   ]
+  ],
+  [
+   "h_1",
+   [
+    3,
+    1,
+    128
+   ]
+  ],
+  [
+   "prev",
+   [
+    1,
+    112
+   ]
+  ],
+  [
+   "hsince",
+   [
+    1,
+    10
+   ]
+  ],
+  [
+   "hrate",
+   [
+    1,
+    30
+   ]
+  ]
+ ],
+ "checkpoints": [
+  "../runs/gru128_aux1.0_trainval/avg_ema_last4.pt",
+  "../runs/gru128_hazard_trainval_s0/avg_ema_last4.pt",
+  "../runs/gru128_hazard_trainval_s1/avg_ema_last4.pt"
+ ],
+ "int8": true,
+ "fused": true,
+ "prev_f16": true
+}

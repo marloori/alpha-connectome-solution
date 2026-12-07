@@ -1,0 +1,9 @@
+# @package _global_
+# gru128_e6_ema_snap fitted on train + validation (final fit, 18% more data; validation scores are in-sample). Snapshots stay
+# half an epoch apart: 96 groups per epoch instead of 82.
+defaults:
+  - gru128_e6_ema_snap
+name: gru128_e6_ema_snap_trainval
+snapshot_every: 48
+data:
+  with_valid: true

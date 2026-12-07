@@ -1,0 +1,8 @@
+# @package _global_
+# gru128_e6_ema_snap with loss = -(batch weighted Pearson) + 1.0 x weighted MSE (gru128_mix1.0 in EXPERIMENTS.md).
+defaults:
+  - gru128_e6_ema_snap
+name: gru128_mix
+module:
+  loss: mix
+  mix_weight: 1.0

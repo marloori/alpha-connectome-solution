@@ -1,0 +1,12 @@
+# @package _global_
+# gru128_hawkes + training-only hazard and jump heads (src/training/hazard_module.py, labels from src/data/hazard.py),
+# both with loss weight 1.0 (0.3 gained less). The exported graph is the plain gru128_hawkes GRU.
+defaults:
+  - gru128_hawkes
+name: gru128_hazard
+data:
+  _target_: data.hazard.HazardData
+module:
+  _target_: training.hazard_module.HazardLitModel
+  hz_weight: 1.0
+  dy_weight: null  # null: same as hz_weight

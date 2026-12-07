@@ -1,0 +1,10 @@
+# @package _global_
+# gru128_hazard fitted on train + validation (final fit, 18% more data; validation scores are in-sample). Snapshots
+# every 48 groups (96 groups per epoch), so the last 4 cover the same share of training as 41 of 82 on train only.
+# The hazard members of submissions/ens3f_trainval_aux_hazard2 are seeds 0 and 1 of this preset.
+defaults:
+  - gru128_hazard
+name: gru128_hazard_trainval
+snapshot_every: 48
+data:
+  with_valid: true

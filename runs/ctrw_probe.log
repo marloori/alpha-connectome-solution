@@ -1,0 +1,21 @@
+target changes that fall on a detected jump: 1.0000
+
+1. walk statistics per type (waiting times in rows)
+   step 0.125: 231 jumps per 1,000 rows; wait median 2, 90% 7, 99% 45, 99.9% 172 (tail exponent 1.66); next jump reverses the last one 0.590; correlation of consecutive log waits 0.084; of log wait and next jump size +0.038
+        chance of a jump within 10 rows by age of the plateau (0-3, 3-10, 10-30, 30-100, 100-300, 300-1000, 1000-+): 0.910 0.720 0.450 0.239 0.117 0.052 0.016
+   step 0.241: 143 jumps per 1,000 rows; wait median 3, 90% 15, 99% 69, 99.9% 197 (tail exponent 2.13); next jump reverses the last one 0.790; correlation of consecutive log waits 0.110; of log wait and next jump size +0.028
+        chance of a jump within 10 rows by age of the plateau (0-3, 3-10, 10-30, 30-100, 100-300, 300-1000, 1000-+): 0.815 0.670 0.463 0.271 0.147 0.054 0.014
+   step 0.469: 63 jumps per 1,000 rows; wait median 3, 90% 37, 99% 194, 99.9% 554 (tail exponent 2.19); next jump reverses the last one 0.928; correlation of consecutive log waits -0.068; of log wait and next jump size +0.065
+        chance of a jump within 10 rows by age of the plateau (0-3, 3-10, 10-30, 30-100, 100-300, 300-1000, 1000-+): 0.690 0.469 0.295 0.181 0.105 0.051 0.028
+   step 0.657: 227 jumps per 1,000 rows; wait median 2, 90% 4, 99% 53, 99.9% 347 (tail exponent 1.19); next jump reverses the last one 0.996; correlation of consecutive log waits -0.311; of log wait and next jump size +0.083
+        chance of a jump within 10 rows by age of the plateau (0-3, 3-10, 10-30, 30-100, 100-300, 300-1000, 1000-+): 0.956 0.617 0.246 0.160 0.071 0.038 0.018
+
+2. trees on the walk state
+   rows: fit 186,496, early stop 56,006, test 130,627; 40 walk-state features
+   GRU ensemble as is                   0.7247 | by type 0.8110 0.7824 0.7526 0.4778
+   A: trees on GRU prediction + type    0.7237 | by type 0.8102 0.7835 0.7498 0.4729
+   B: A + walk state                    0.7220 | by type 0.8078 0.7832 0.7478 0.4697
+   C: walk state + type, no GRU         0.5144 | by type 0.5969 0.5869 0.4157 0.1438
+   mean of GRU and C                    0.6899 | by type 0.7766 0.7480 0.7116 0.4508
+   B - A = -0.0017 +- 0.0014 (bootstrap over sequences); by type -0.0024+-0.0007 -0.0002+-0.0010 -0.0018+-0.0020 -0.0031+-0.0061
+   where B finds its signal (share of split gain): GRU 0.706, marks 0.087, waits 0.054, path 0.046, type 0.045, activity 0.037, age 0.024

@@ -1,0 +1,19 @@
+# @package _global_
+# Fine-tune a trained member on the sequences of one type (src/data/types.py): a per-type specialist of the routed
+# submissions (src/submit/routed.py). Use on top of the member's own recipe, e.g.
+#   python train.py experiment=gru128_aux_trainval +finetune=specialist name=spv_aux_t0 data.types=[0] \
+#       module.init=../runs/gru128_aux_trainval/avg_ema_last4.pt
+# The specialist is the final EMA weights: runs/<name>/last.ckpt. 8 epochs for types 0 and 1, 3 for types 2 and 3
+# (epochs=3); the routed submissions use aux and mix specialists with the pooled Hawkes member.
+epochs: 8
+snapshot_every: 0
+eval_every: 1000
+module:
+  init: ???      # checkpoint of the member to specialise (with its auxiliary head, if it was trained with one)
+  lr: 5e-4
+  warmup: 150
+data:
+  batch: 64
+callbacks:
+  ema:
+    decay: 0.995

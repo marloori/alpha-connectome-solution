@@ -1,0 +1,107 @@
+[workspace]
+authors = ["Lorenzo (marloori)", "Leonardo Alchieri <leonardo@alchieri.eu>"]
+channels = ["conda-forge"]
+name = "alpha-connectome"
+platforms = ["osx-arm64", "linux-64", "win-64"]
+version = "0.1.0"
+
+# The competition parquet files default to datasets/ in the repo. To keep them elsewhere, export ALPHA_DATASETS in
+# your shell or add it below.
+[activation.env]
+MLFLOW_DISABLE_AGENT_HINT = "1"  # silence MLflow's coding-assistant hint on import
+# ALPHA_DATASETS = "/path/to/parquet/dir"  # holds train.parquet, valid.parquet
+
+# Pipeline tasks (run in src/). Positional arguments override the defaults, e.g.
+#   pixi run train-twoclock gru128_twoclock_s1 1      # name, seed
+# Any other run: from src/, pixi run python train.py experiment=<configs/experiment/*.yaml> name=<run> [key=value ...]
+
+# The Hawkes GRU recipe (configs/experiment/gru128_hawkes.yaml): 6 epochs, EMA 0.999, snapshots every half epoch.
+[tasks.train-hawkes]
+cmd = "python train.py experiment=gru128_hawkes name={{ name }} seed={{ seed }}"
+cwd = "src"
+args = [{ arg = "name", default = "gru128_hawkes" }, { arg = "seed", default = "0" }]
+
+[tasks.train-evfeat]
+cmd = "python train.py experiment=gru128_evfeat name={{ name }} seed={{ seed }}"
+cwd = "src"
+args = [{ arg = "name", default = "gru128_evfeat" }, { arg = "seed", default = "0" }]
+
+[tasks.train-twoclock]
+cmd = """python train.py experiment=gru128_twoclock name={{ name }} seed={{ seed }} \
+    model.layers={{ layers }} model.slow_hidden={{ slow }}"""
+cwd = "src"
+args = [{ arg = "name", default = "gru128_twoclock" }, { arg = "seed", default = "0" },
+        { arg = "layers", default = "2" }, { arg = "slow", default = "128" }]
+
+# Mean of the last 4 EMA snapshots (groups 369-492 of a 6-epoch run on train), then full-validation fp32 score.
+[tasks.average]
+cmd = """python -m training.average ../runs/{{ name }} --last 4 --ema \
+    && python evaluate.py 'checkpoints=[../runs/{{ name }}/avg_ema_last4.pt]'"""
+cwd = "src"
+args = ["name"]
+
+# int8 export of the averaged weights, parity + latency check, official step-by-step score.
+[tasks.export]
+cmd = "python -m submit.export ../runs/{{ name }}/avg_ema_last4.pt --int8 --out {{ out }}"
+cwd = "src"
+args = ["name", { arg = "out", default = "../submission" }]
+
+[tasks.check]
+cmd = "python -m submit.check --dir {{ dir }}"
+cwd = "src"
+args = [{ arg = "dir", default = "../submission" }]
+
+[tasks.score]
+cmd = "python -m submit.score --dir {{ dir }}"
+cwd = "src"
+args = [{ arg = "dir", default = "../submission" }]
+
+[tasks.time]
+cmd = """python -m submit.timing ../baseline && python -m submit.timing {{ dir }} \
+    && python -m submit.timing ../baseline"""
+cwd = "src"
+args = [{ arg = "dir", default = "../submission" }]
+
+[tasks.package]
+cmd = "python -m submit.package --dir {{ dir }}"
+cwd = "src"
+args = [{ arg = "dir", default = "../submission" }]
+
+# MLflow UI over every training run (http://127.0.0.1:5000).
+[tasks.mlflow-ui]
+cmd = "mlflow ui --backend-store-uri sqlite:///mlflow.db"
+
+[dependencies]
+python = "3.11.*"
+
+[pypi-dependencies]
+numpy = "==2.2.6"
+onnxruntime = "==1.23.2"
+pyarrow = "==19.0.1"
+
+[feature.train.pypi-dependencies]
+torch = "==2.11.0"
+lightning = "*"
+hydra-core = "*"
+mlflow = "*"
+onnx = "*"
+matplotlib = "*"
+
+# PyPI's torch is a CUDA 13 build on Linux (driver >= 580, Turing or newer) and CPU-only on Windows. Take the
+# CUDA 12.6 build from PyTorch's index on both, which also runs on older drivers and GPUs. macOS uses MPS.
+[feature.train.target.linux-64.pypi-dependencies]
+torch = { version = "==2.11.0", index = "https://download.pytorch.org/whl/cu126" }
+
+[feature.train.target.win-64.pypi-dependencies]
+torch = { version = "==2.11.0", index = "https://download.pytorch.org/whl/cu126" }
+
+[feature.docs.pypi-dependencies]
+reportlab = "*"
+pillow = "*"
+matplotlib = "*"
+
+# default: everything for development (training, export, diagnostics, guide).
+# scorer: only the competition's pinned inference stack (requirements.txt, Python 3.11).
+[environments]
+default = ["train", "docs"]
+scorer = []

@@ -1,0 +1,7 @@
+# @package _global_
+# gru128_evfeat + a second GRU that updates only on two-sided events (two-clock model).
+defaults:
+  - gru128_evfeat
+name: gru128_twoclock
+model:
+  slow_hidden: 128

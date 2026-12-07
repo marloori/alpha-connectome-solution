@@ -1,0 +1,90 @@
+# python train.py experiment=<file in experiment/> [name=<run>] [key=value ...]  (from src/)
+# Writes runs/<name>/: best.ckpt, last.ckpt, snapshots/g<group>.ckpt, metrics.csv, train.log and the resolved
+# config in .hydra/; metrics also go to MLflow (pixi run mlflow-ui).
+defaults:
+  - data: parquet
+  - model: gru
+  - _self_
+  - experiment: null
+
+name: ???
+seed: 0
+epochs: 3          # passes over the training sequences (fractional allowed)
+eval_every: 20     # groups of sequences between evaluations on the validation subset
+snapshot_every: 0  # groups between snapshots for training/average.py (0 = none)
+resume: null       # continue an interrupted run from one of its checkpoints (prefer an epoch-end snapshot:
+                   # Lightning restarts an interrupted epoch's pass from its start)
+
+data:
+  epochs: ${epochs}
+  seed: ${seed}
+  aux: ${module.aux_weight}
+
+module:
+  _target_: training.module.LitModel
+  _recursive_: false  # LitModel builds the model itself and stores its config in the checkpoints
+  model: ${model}
+  lr: 2e-3
+  weight_decay: 1e-4
+  warmup: 300
+  aux_weight: 0.0  # training-only head predicting upcoming order-book changes (0 = off)
+  loss: mse          # mse (|y|-weighted, clipped targets), corr (negative batch WP) or mix (corr + mix_weight * mse)
+  mix_weight: 0.1
+  quiet_weight: 0.0  # mse only: extra loss weight on quiet chunks (mean a3 > -0.218): weight 1 + quiet_weight
+
+# Set one to null to drop it, e.g. callbacks.ema=null.
+callbacks:
+  ema:  # validation and checkpoints use the EMA weights; checkpoints keep the raw ones as current_model_state
+    _target_: lightning.pytorch.callbacks.EMAWeightAveraging
+    decay: 0.999
+  best:
+    _target_: lightning.pytorch.callbacks.ModelCheckpoint
+    dirpath: ${hydra:runtime.output_dir}
+    filename: best
+    monitor: val/score  # mean of wp_mask and wp_all on the validation subset
+    mode: max
+    save_last: true
+    auto_insert_metric_name: false
+  snapshots:
+    _target_: lightning.pytorch.callbacks.ModelCheckpoint
+    dirpath: ${hydra:runtime.output_dir}/snapshots
+    filename: g{group:04.0f}
+    every_n_train_steps: ${group_steps:${snapshot_every},${data.chunk}}
+    every_n_epochs: 0
+    save_top_k: -1
+    auto_insert_metric_name: false
+
+trainer:
+  _target_: lightning.Trainer
+  accelerator: auto  # cuda > mps > cpu; on Apple silicon pass trainer.accelerator=cpu (faster than mps here)
+  devices: 1
+  precision: ${amp:}
+  max_epochs: ${ceil:${epochs}}  # one Lightning epoch = one pass; a fractional `epochs` ends on a partial pass
+  reload_dataloaders_every_n_epochs: 1  # the datamodule serves each epoch's pass
+  gradient_clip_val: 1.0
+  val_check_interval: ${group_steps:${eval_every},${data.chunk}}
+  check_val_every_n_epoch: null
+  num_sanity_val_steps: 0
+  log_every_n_steps: ${group_steps:1,${data.chunk}}
+  default_root_dir: ${hydra:runtime.output_dir}
+  logger:
+    - _target_: lightning.pytorch.loggers.MLFlowLogger
+      experiment_name: alpha-connectome
+      run_name: ${name}
+      tracking_uri: ${oc.env:MLFLOW_TRACKING_URI,sqlite:///${root:}/mlflow.db}
+      artifact_location: ${root:}/mlruns
+    - _target_: lightning.pytorch.loggers.CSVLogger
+      save_dir: ${hydra:runtime.output_dir}
+      name: ''
+      version: ''
+
+hydra:
+  run:
+    dir: ${root:}/runs/${name}
+  sweep:  # python train.py -m experiment=gru128_hawkes seed=0,1,2 -> runs/gru128_hawkes/seed=0, ...
+    dir: ${root:}/runs/${name}
+    subdir: ${hydra.job.override_dirname}
+  job:
+    config:
+      override_dirname:
+        exclude_keys: [name, experiment]

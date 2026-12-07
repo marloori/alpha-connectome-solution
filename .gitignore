@@ -1,0 +1,29 @@
+# Large data and run history
+*.nosync/
+.pixi*
+datasets/
+.DS_Store
+cache/
+runs/
+*.zip
+!baseline/baseline_submission.zip
+# macOS resource forks shipped with the starter pack; Windows download markers
+._*
+*:Zone.Identifier
+__pycache__/
+*.pyc
+# VSCode data
+.vscode/
+# Temporary files; default output of submit.export / submit.package
+temp/
+submission/
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+
+# MLflow tracking store and artifacts; Hydra / Lightning default output dirs
+mlflow.db
+mlruns/
+outputs/
+multirun/
+lightning_logs/

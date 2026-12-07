@@ -1,0 +1,9 @@
+# @package _global_
+# gru128_mix fitted on train + validation (final fit, 18% more data; validation scores are in-sample). Snapshots stay
+# half an epoch apart: 96 groups per epoch instead of 82.
+defaults:
+  - gru128_mix
+name: gru128_mix_trainval
+snapshot_every: 48
+data:
+  with_valid: true

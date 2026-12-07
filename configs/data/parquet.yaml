@@ -1,0 +1,15 @@
+# Streams the competition parquet files (src/data/datamodule.py).
+_target_: data.datamodule.SequenceData
+data_dir: null     # null: $ALPHA_DATASETS, else <repo>/datasets
+batch: 128         # sequences per group, streamed together
+chunk: 1000        # rows per training step (truncated BPTT length)
+n_train: 0         # train on a random subset of this many sequences (0 = all)
+with_valid: false  # also train on the validation split (final fit; leaves nothing to validate on)
+n_eval: 300        # validation sequences scored at each evaluation (0 = all)
+eval_seed: 123
+eval_split: all   # validation sequences scored during training: all, A (even row groups) or B (odd)
+types: []          # only sequences of these types (src/data/types.py), e.g. [0] for a type specialist
+eval_batch: 64
+eval_chunk: 2000
+threads: 4         # parquet decode threads
+dtype: float16     # features in memory; float32 is exactly what the scorer feeds, at twice the RAM

@@ -1,0 +1,94 @@
+{
+ "states": [
+  [
+   "h_0",
+   [
+    3,
+    1,
+    128
+   ]
+  ],
+  [
+   "h_1",
+   [
+    3,
+    1,
+    128
+   ]
+  ],
+  [
+   "prev",
+   [
+    1,
+    112
+   ]
+  ],
+  [
+   "hsince",
+   [
+    1,
+    10
+   ]
+  ],
+  [
+   "hrate",
+   [
+    1,
+    30
+   ]
+  ]
+ ],
+ "int8": true,
+ "fused": true,
+ "prev_f16": true,
+ "routes": [
+  "model_t0.onnx",
+  "model_t1.onnx",
+  "model_t2.onnx",
+  "model_t3.onnx"
+ ],
+ "router": {
+  "file": "router.npz",
+  "rows": 99,
+  "min_rows": 50,
+  "min_confidence": 0.9,
+  "trained_on": [
+   "train",
+   "valid"
+  ]
+ },
+ "files": [
+  "model_t0.onnx",
+  "model_t1.onnx",
+  "model_t2.onnx",
+  "model_t3.onnx",
+  "router.npz"
+ ],
+ "checkpoints": {
+  "model.onnx": [
+   "../runs/gru128_aux1.0_trainval/avg_ema_last4.pt",
+   "../runs/gru128_quiet1.0_trainval/avg_ema_last4.pt",
+   "../runs/gru128_hawkes_trainval/avg_ema_last4.pt"
+  ],
+  "model_t0.onnx": [
+   "../runs/spv_aux_t0/ft_ema.pt",
+   "../runs/spv_mix_t0/ft_ema.pt",
+   "../runs/spv_hawkesaux_t0/ft_ema.pt"
+  ],
+  "model_t1.onnx": [
+   "../runs/spv_aux_t1/ft_ema.pt",
+   "../runs/spv_mix_t1/ft_ema.pt",
+   "../runs/spv_hawkesaux_t1/ft_ema.pt"
+  ],
+  "model_t2.onnx": [
+   "../runs/spv_aux_t2/ft_ema.pt",
+   "../runs/spv_mix_t2/ft_ema.pt",
+   "../runs/gru128_hawkes_trainval/avg_ema_last4.pt"
+  ],
+  "model_t3.onnx": [
+   "../runs/spv_aux_t3/ft_ema.pt",
+   "../runs/spv_mix_t3/ft_ema.pt",
+   "../runs/gru128_hawkes_trainval/avg_ema_last4.pt"
+  ]
+ }
+}
